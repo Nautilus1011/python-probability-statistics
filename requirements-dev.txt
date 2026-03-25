@@ -14,3 +14,9 @@ pyupgrade
 # YAMLファイル処理
 pyyaml
 tox
+
+# 機械学習（PyTorch: CUDA 12.1 対応版）
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch
+torchvision
+torchaudio
