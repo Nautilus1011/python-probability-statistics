@@ -1,36 +1,28 @@
 ---
-name: 🐛 バグ報告 / Bug report
-about: 不具合の報告はこちら / Create a report to help us improve
-labels: 'bug'
-
+name: バグ報告
+about: プログラムの不具合やエラーを報告します
+labels: bug
 ---
 
-## 🐛 発生している問題 / Current Behavior
-<!-- バグの内容を明確かつ簡潔に説明してください。 -->
-<!-- A clear and concise description of what the bug is. -->
+## 概要
+<!-- バグの内容を簡潔に記載してください -->
 
-## 📸 スクリーンショット / Screenshots
-<!-- 必要に応じて、問題を説明するためのスクリーンショットを追加してください。 -->
-<!-- If applicable, add screenshots to help explain your problem. -->
+## 再現手順
+1. 
+2. 
+3. 
 
-## 🎨 期待する見せ方・挙動 / Expected Behavior
-<!-- 期待する動作を明確かつ簡潔に説明してください。 -->
-<!-- A clear and concise description of what you expected to happen. -->
+## 期待される動作
+<!-- 本来どう動くべきだったかを記載してください -->
 
-## 📝 起こっている問題の再現手段 / Steps to Reproduce
-1. xxx
-2. xxx
-3. xxx
+## 実際の動作
+<!-- 実際にはどうなったか（エラーメッセージや挙動）を記載してください -->
 
-## 📦️ 動作環境 / Context (Environment)
-- macOS / Windows / Linux / iOS / Android
-- Chrome / Safari / Firefox / Edge
+## 環境情報
+- OS:
+- Python version:
+- その他 (GPU, CUDA など):
 
-## 💡 考えられる解決策 / Possible Solution
-<!-- もし思いつくのであれば、問題の解決策を説明してください。 -->
-<!-- If you can think of one, explain the solution to your problem. -->
+## 補足事項 (optional)
 
-## ✅ タスク / Tasks
-
-- [ ] xxx
-- [ ] xxx
+(その他、懸念点やスクリーンショットなどがあれば記入)

@@ -1,14 +1,19 @@
-## 🔨 変更内容 / Details of Changes
-<!-- どのような変更なのかを明確かつ簡潔に説明してください。 -->
-<!-- A clear and concise description of what the change is. -->
-- xxx
+## 変更内容
+<!-- このPRで何を変更したのか、簡潔に記載してください -->
 
-## 📸 スクリーンショット / Screenshots
-<!-- スクリーンショットがあるとレビューしやすいです。 -->
-<!-- Changes would be easier to review with screenshots. -->
+- 
+- 
 
-## ✅ 解決する issues / Resolved Issues
-- close #0
-
-## 📝 関連する issues / Related Issues
+## 関連Issue
 - #0
+
+## 動作確認
+<!-- どのような動作確認を行ったか記載してください -->
+
+- [ ] pytest の実行
+- [ ] 実環境での動作テスト
+- [ ] 
+
+## 補足情報
+
+事情があって特殊な対応をした、一部未対応な事項があるなどがあれば書く。

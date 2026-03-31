@@ -1,110 +1,75 @@
-# Name（リポジトリ/プロジェクト/OSSなどの名前）
+# Python Machine Learning Template
 
-分かりやすくてカッコイイ名前をつける（今回は"hoge"という名前をつける）
+このリポジトリは、Docker (CUDA 12.1対応) を使用した Python 機械学習プロジェクトのためのテンプレートリポジトリです。
+研究開発やプロトタイピングに最適なディレクトリ構成と環境構築設定があらかじめ用意されています。
 
-"hoge"が何かを簡潔に紹介する
+## 特徴
 
-## DEMO
+- **GPU 対応**: NVIDIA Docker (CUDA 12.1, cuDNN 8) をベースにした開発環境。
+- **ML 標準構成**: 機械学習プロジェクトで一般的に使われるディレクトリ構造を網羅。
+- **パッケージ管理**: `setup.cfg` と `requirements-dev.txt` による柔軟な依存関係管理。
+- **VSCode 連携**: `.vscode` 設定が含まれており、コンテナ内での開発がスムーズ。
 
-"hoge"の魅力が直感的に伝えわるデモ動画や図解を載せる
+## ディレクトリ構成
 
-## Features
-
-"hoge"のセールスポイントや差別化などを説明する
-
-## Requirement
-
-"hoge"を動かすのに必要なライブラリなどを列挙する
-
-* huga 3.5.2
-* hogehuga 1.0.2
-
-## Installation（ライブラリとして利用する場合）
-
-通常のPythonパッケージとしてインストールする場合は、PyPI公開後に以下のようにインストールできる想定です。
-
-```bash
-pip install hoge
+```text
+.
+├── configs/            # 実験の設定ファイル（YAML, JSONなど）
+├── data/               # データセット（raw, processed, external）
+├── docs/               # プロジェクトのドキュメント、論文、メモ
+├── models/             # 学習済みモデルやチェックポイントの保存先
+├── notebooks/          # Jupyter Notebooks (EDAやプロトタイピング)
+├── outputs/            # 実行結果、ログ、図、グラフ
+├── scripts/            # 一回限りの実行スクリプトやユーティリティ
+├── src/                # メインのソースコード
+│   └── my_ml_project/  # プロジェクト固有のモジュール
+├── tests/              # ユニットテスト
+├── Dockerfile          # 開発環境用 Docker イメージの定義
+├── docker-compose.yml  # コンテナ実行設定 (GPU割り当て等)
+├── requirements-dev.txt # 開発用パッケージ一覧
+├── setup.cfg           # パッケージのメタデータと依存関係
+└── setup.py            # パッケージインストール用
 ```
 
-（現時点ではテンプレート状態のため、実際のパッケージ名や公開方法は適宜変更してください）
+## セットアップ手順
 
-## Usage（ライブラリとしての利用イメージ）
+このテンプレートから新しいプロジェクトを作成した後の手順です。
 
-DEMOの実行方法など、"hoge"の基本的な使い方を説明するセクションです。ここではイメージのみを示します。
+### 1. 前提条件
 
-```bash
-git clone https://github.com/yourusername/hoge.git
-cd hoge
-python -m hoge
-```
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) または Docker Engine
+- [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html) (GPUを使用する場合)
+- [VSCode](https://code.visualstudio.com/) (推奨) + [Dev Containers 拡張機能](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
 
-## Note
+### 2. 環境構築 (Docker)
 
-### 開発環境セットアップ（Docker前提）
+#### VSCode を使用する場合 (推奨)
+1. VSCode でプロジェクトのルートディレクトリを開きます。
+2. 左下の緑色のアイコン（または `F1` キーで `Dev Containers: Reopen in Container` を選択）をクリックします。
+3. 自動的にイメージのビルドとコンテナの起動が行われ、コンテナ内の開発環境に接続されます。
 
-このリポジトリの開発環境は Docker を前提としています。ローカルの venv などは利用しません。
-
-1. イメージのビルド
-
-```bash
-docker compose build
-```
-
-2. 開発用コンテナに入る
+#### コマンドラインを使用する場合
+コンテナをバックグラウンドで起動し、シェルに入る場合は以下を実行します：
 
 ```bash
-docker compose run --rm dev bash
+docker-compose up -d
+docker-compose exec dev bash
 ```
 
-3. コンテナ内での基本コマンド
+### 3. パッケージのカスタマイズ
 
-```bash
-# テスト実行
-tox
+1. `setup.cfg` の `metadata` セクション（`name`, `author` など）を自分のプロジェクトに合わせて変更します。
+2. `src/my_ml_project` ディレクトリを自分のプロジェクト名に変更します。
+3. 必要に応じて `requirements-dev.txt` にライブラリを追加します。
 
-# もしくは pytest のみ実行
-pytest
+## 開発ガイドライン
 
-# コード整形・Lint（必要に応じて）
-pre-commit run --all-files
-```
+- **ソースコード**: 共通のロジックやモデル定義は `src/` 内に記述し、パッケージとして管理します。
+- **ノートブック**: 実験や分析は `notebooks/` で行い、完成したコードは `src/` へリファクタリングして移行します。
+- **実験管理**: ハイパーパラメータなどは `configs/` 内のファイルで管理することを推奨します。
 
-初回ビルド時に `pip install -e .` および `requirements-dev.txt` のインストールは Dockerfile 側で実行されるため、開発者は原則として上記の `docker compose` コマンドを利用するだけで環境構築が完了します。
+---
 
-### PyTorch を使った簡単な学習サンプルの実行
+## ライセンス
 
-このリポジトリには、PyTorch を使った簡単な線形回帰の学習サンプルを用意しています。
-
-```bash
-docker compose run --rm dev python scripts/pytorch_example.py
-```
-
-実行時に、PyTorch のバージョンと `CUDA available` の真偽が表示されます。
-
-#### GPU 利用について
-
-- 本リポジトリの Docker イメージは **NVIDIA GPU（CUDA 12.1 対応）** を前提としています。
-- ホスト側に **NVIDIA Container Toolkit** がインストールされていれば、自動的に GPU が認識され `CUDA available: True` と表示されます。
-- NVIDIA Container Toolkit のインストール方法は [公式ドキュメント](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html) を参照してください。
-- 動作確認環境:
-  - GPU: NVIDIA GeForce RTX 3060
-  - Driver Version: 591.44
-  - CUDA Version: 13.1（互換性により CUDA 12.1 対応 PyTorch も動作します）
-
-## Author
-
-作成情報を列挙する
-
-* 作成者
-* 所属
-* E-mail
-
-## License
-ライセンスを明示する
-
-"hoge" is under [MIT license](https://en.wikipedia.org/wiki/MIT_License).
-
-社内向けなら社外秘であることを明示してる
-
-"hoge" is Confidential.
+[MIT LICENSE](LICENSE)

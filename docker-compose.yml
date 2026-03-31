@@ -1,6 +1,10 @@
 services:
   dev:
-    build: .
+    build:
+      context: .
+      args:
+        USER_UID: 1000
+        USER_GID: 1000
     working_dir: /app
     volumes:
       - .:/app
